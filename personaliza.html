@@ -60,10 +60,10 @@ main{max-width:1240px;margin:auto;padding:30px 20px 60px}.eyebrow{color:var(--go
 <pattern id="vertical" width="44" height="44" patternUnits="userSpaceOnUse"><rect width="44" height="44" fill="#fff"/><rect width="14" height="44" fill="#d62828"/></pattern>
 <pattern id="horizontal" width="44" height="44" patternUnits="userSpaceOnUse"><rect width="44" height="44" fill="#fff"/><rect width="44" height="14" fill="#d62828"/></pattern>
 <pattern id="diagonal" width="42" height="42" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="42" height="42" fill="#fff"/><rect width="13" height="42" fill="#d62828"/></pattern></defs>
-<path id="shirtBody" d="M130 48 L178 25 Q210 53 242 25 L290 48 L390 118 L342 183 L300 153 L300 410 L120 410 L120 153 L78 183 L30 118 Z" fill="#f5f5f0" stroke="#17243c" stroke-width="8" stroke-linejoin="round"/>
+<path id="shirtBody" d="M130 48 L178 25 Q210 53 242 25 L290 48 L390 118 L342 183 L300 153 L300 410 L120 410 L120 153 L78 183 L30 118 Z" fill="#f5f5f0" stroke="#17243c" stroke-width="6" stroke-linejoin="round"/>
 <g id="patternLayer" clip-path="url(#shirtClip)"></g>
 <path id="collar" d="M178 26 Q210 75 242 26" fill="none" stroke="#d62828" stroke-width="12"/>
-<path id="cuffLeft" d="M45 128L86 170" stroke="#d62828" stroke-width="10"/><path id="cuffRight" d="M375 128L334 170" stroke="#d62828" stroke-width="10"/>
+
 <path d="M120 153L120 410M300 153L300 410" stroke="#777" stroke-width="1.5" opacity=".5"/>
 <text id="shirtName" x="210" y="177" text-anchor="middle" font-size="25" font-weight="900" fill="#d62828" stroke="#17243c" stroke-width="1.2" paint-order="stroke">KANE</text>
 <text id="shirtNumber" x="210" y="320" text-anchor="middle" font-size="125" font-weight="900" fill="#d62828" stroke="#17243c" stroke-width="4" paint-order="stroke">9</text></svg>
@@ -114,7 +114,7 @@ function update(){const main=$('mainColor').value,second=$('secondColor').value,
 const name=$('player').value.trim().toUpperCase()||'TU NOMBRE',num=$('number').value||'0',title=$('topTitle').value.trim().toUpperCase()||'MI DISEÑO',full=$('fullName').value.trim().toUpperCase()||name;
 $('shirtBody').setAttribute('fill',main);$('shirtBody').setAttribute('stroke',detail);
 const layer=$('patternLayer');patternArt(layer,selectedPattern,second);
-$('collar').setAttribute('stroke',detail);$('cuffLeft').setAttribute('stroke',second);$('cuffRight').setAttribute('stroke',second);
+$('collar').setAttribute('stroke',detail);
 $('shirtName').textContent=name;$('shirtName').setAttribute('fill',txt);$('shirtName').setAttribute('stroke',detail);
 $('shirtNumber').textContent=num;$('shirtNumber').setAttribute('fill',txt);$('shirtNumber').setAttribute('stroke',detail);
 $('previewTitle').textContent=title;$('previewFullName').innerHTML=escapeHtml(full).replace(/\s+/g,'<br>');$('looseName').textContent=name+' · '+num;
