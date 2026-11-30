@@ -118,6 +118,7 @@ $('collar').setAttribute('stroke',detail);$('cuffLeft').setAttribute('stroke',se
 $('shirtName').textContent=name;$('shirtName').setAttribute('fill',txt);$('shirtName').setAttribute('stroke',detail);
 $('shirtNumber').textContent=num;$('shirtNumber').setAttribute('fill',txt);$('shirtNumber').setAttribute('stroke',detail);
 $('previewTitle').textContent=title;$('previewFullName').innerHTML=escapeHtml(full).replace(/\s+/g,'<br>');$('looseName').textContent=name+' · '+num;
+const looseSvg=$('shirtSvg').cloneNode(true);looseSvg.removeAttribute('id');$('shirtOnly').querySelector('svg').replaceWith(looseSvg);
 updateSignature();updatePalette();
 }
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
