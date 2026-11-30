@@ -52,13 +52,9 @@ document.addEventListener('keydown', function(event) {
 </script>
 """
 if 'id="kreo-image-lightbox-style"' not in html:
-    if "</head>" not in html:
-        raise SystemExit("No se encontró </head> para insertar los estilos.")
-    html = html.replace("</head>", css + "\n</head>", 1)
+    html += "\\n" + css
 if 'id="kreo-image-lightbox-script"' not in html:
-    if "</body>" not in html:
-        raise SystemExit("No se encontró </body> para insertar el ampliador.")
-    html = html.replace("</body>", js + "\n</body>", 1)
+    html += "\\n" + js
 
 path.write_text(html, encoding="utf-8")
 print(f"Nombres actualizados: {changed}; ampliación de imágenes instalada.")
