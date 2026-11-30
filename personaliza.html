@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KREO | Personaliza tu diseño</title>
+<style>
+:root{--gold:#d5b477;--bg:#090909;--panel:#151515;--line:#393939}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f3f3;font:16px system-ui,sans-serif}header,main,footer{max-width:1180px;margin:auto;padding:22px}header{border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:.3em;color:var(--gold);font-size:24px}a{color:var(--gold)}h1,h2{color:var(--gold)}h1{font-size:clamp(32px,5vw,54px);margin:16px 0 8px}.intro{color:#bbb}.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}.tabs button,.action{border:1px solid #625237;background:#171717;color:#eee;padding:12px 18px;border-radius:10px;cursor:pointer;font:inherit}.tabs button.active,.action.primary{background:var(--gold);color:#111;font-weight:700}.layout{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:22px}.panel,.preview{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.field{display:block;margin:0 0 15px}.field span{display:block;color:#ccc;font-size:14px;margin-bottom:6px}.field input,.field select{width:100%;padding:12px;background:#090909;border:1px solid #555;color:#fff;border-radius:9px;font:inherit}.colors{display:flex;gap:12px}.colors input{width:55px;height:42px;padding:3px}.preview{display:flex;align-items:center;justify-content:center;min-height:440px;overflow:hidden}.shirt{width:min(100%,390px);height:auto;filter:drop-shadow(0 15px 18px #0008)}.frame{width:min(100%,470px);background:#222;border:12px solid #b69a65;padding:20px 18px 24px;box-shadow:0 15px 35px #0009;text-align:center}.frame-title{font-weight:800;letter-spacing:.08em;color:var(--gold);font-size:clamp(18px,3vw,28px);margin-bottom:12px;overflow-wrap:anywhere}.frame-shirt{width:100%;max-height:300px}.frame-meta{border-top:1px solid #77633e;margin-top:10px;padding-top:12px;font-size:15px;letter-spacing:.08em}.signature{font-family:cursive;font-style:italic;color:var(--gold);font-size:23px;margin-top:7px}.hint{color:#aaa;font-size:13px}.hidden{display:none!important}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}footer{color:#888;border-top:1px solid var(--line);margin-top:35px}@media(max-width:760px){.layout{grid-template-columns:1fr}.preview{min-height:350px}header,main,footer{padding:16px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./">KREO</a><a href="./">Volver al catálogo</a></header>
+<main>
+<p class="intro">DISEÑO PERSONALIZADO · IMPRESIÓN 3D</p>
+<h1>Personaliza tu diseño</h1>
+<p class="intro">Crea una camiseta personalizada o prepara el diseño de tu cuadro. Los cambios se muestran en directo en la vista previa.</p>
+<div class="tabs" role="tablist">
+<button class="active" id="shirtTab" type="button">Diseñar camiseta</button>
+<button id="frameTab" type="button">Diseñar cuadro</button>
+</div>
+<div class="layout">
+<section class="panel">
+<h2>Tu diseño</h2>
+<label class="field"><span>Nombre del jugador (dorsal)</span><input id="player" maxlength="18" placeholder="Ej. IKER" value="TU NOMBRE"></label>
+<label class="field"><span>Dorsal</span><input id="number" type="number" min="0" max="99" value="10"></label>
+<label class="field"><span>Firma personalizada</span><input id="signature" maxlength="28" placeholder="Escribe tu firma" value="Tu firma"></label>
+<label class="field"><span>Nombre o título de arriba del cuadro</span><input id="topTitle" maxlength="36" placeholder="Ej. LEYENDA" value="MI LEYENDA"></label>
+<label class="field"><span>Color principal</span><div class="colors"><input id="mainColor" type="color" value="#202020"><input id="trimColor" type="color" value="#d5b477"></div></label>
+<label class="field"><span>Color del dorsal y nombre</span><input id="textColor" type="color" value="#ffffff"></label>
+<p class="hint">Esta vista previa sirve para definir el diseño. La fabricación final y los detalles disponibles se confirmarán antes de realizar el pedido.</p>
+<div class="actions"><button class="action primary" id="copy" type="button">Copiar resumen del diseño</button><button class="action" id="reset" type="button">Restablecer</button></div>
+</section>
+<section class="preview" aria-live="polite">
+<div id="shirtPreview">
+<svg class="shirt" viewBox="0 0 420 430" role="img" aria-label="Vista previa de camiseta personalizada">
+<path id="shirtBody" d="M130 45 L178 24 Q210 52 242 24 L290 45 L390 115 L340 180 L300 150 L300 400 L120 400 L120 150 L80 180 L30 115 Z" fill="#202020" stroke="#d5b477" stroke-width="8" stroke-linejoin="round"/>
+<path d="M178 24 Q210 82 242 24" fill="none" stroke="#d5b477" stroke-width="9"/>
+<path d="M120 150 L80 180 M300 150 L340 180" fill="none" stroke="#d5b477" stroke-width="7"/>
+<text id="shirtName" x="210" y="170" text-anchor="middle" font-size="24" font-weight="bold" fill="#fff">TU NOMBRE</text>
+<text id="shirtNumber" x="210" y="300" text-anchor="middle" font-size="116" font-weight="900" fill="#fff">10</text>
+</svg>
+<div class="signature" id="shirtSignature">Tu firma</div>
+</div>
+<div id="framePreview" class="frame hidden">
+<div class="frame-title" id="previewTitle">MI LEYENDA</div>
+<svg class="frame-shirt" viewBox="0 0 420 430" role="img" aria-label="Camiseta dentro del cuadro personalizado">
+<path id="frameShirtBody" d="M130 45 L178 24 Q210 52 242 24 L290 45 L390 115 L340 180 L300 150 L300 400 L120 400 L120 150 L80 180 L30 115 Z" fill="#202020" stroke="#d5b477" stroke-width="8" stroke-linejoin="round"/>
+<path d="M178 24 Q210 82 242 24" fill="none" stroke="#d5b477" stroke-width="9"/>
+<text id="frameName" x="210" y="170" text-anchor="middle" font-size="24" font-weight="bold" fill="#fff">TU NOMBRE</text>
+<text id="frameNumber" x="210" y="300" text-anchor="middle" font-size="116" font-weight="900" fill="#fff">10</text>
+</svg>
+<div class="frame-meta"><span id="framePlayer">TU NOMBRE</span> · <span id="frameNum">10</span></div>
+<div class="signature" id="frameSignature">Tu firma</div>
+</div>
+</section>
+</div>
+</main>
+<footer>KREO · Ideas que toman forma</footer>
+<script>
+const $=id=>document.getElementById(id);
+const fields=['player','number','signature','topTitle','mainColor','trimColor','textColor'];
+function update(){
+ const name=$('player').value.trim().toUpperCase()||'TU NOMBRE',num=$('number').value||'0',sig=$('signature').value.trim(),main=$('mainColor').value,trim=$('trimColor').value,txt=$('textColor').value;
+ $('shirtBody').setAttribute('fill',main);$('shirtBody').setAttribute('stroke',trim);$('frameShirtBody').setAttribute('fill',main);$('frameShirtBody').setAttribute('stroke',trim);
+ document.querySelectorAll('#shirtPreview svg path:not(#shirtBody),#framePreview svg path:not(#frameShirtBody)').forEach(p=>p.setAttribute('stroke',trim));
+ for(const id of ['shirtName','frameName']){ $(id).textContent=name;$(id).setAttribute('fill',txt); }
+ for(const id of ['shirtNumber','frameNumber']){ $(id).textContent=num;$(id).setAttribute('fill',txt); }
+ $('shirtSignature').textContent=sig;$('frameSignature').textContent=sig;$('previewTitle').textContent=$('topTitle').value.trim()||'MI DISEÑO';$('framePlayer').textContent=name;$('frameNum').textContent=num;
+}
+fields.forEach(id=>$(id).addEventListener('input',update));
+$('shirtTab').onclick=()=>{$('shirtTab').classList.add('active');$('frameTab').classList.remove('active');$('shirtPreview').classList.remove('hidden');$('framePreview').classList.add('hidden')};
+$('frameTab').onclick=()=>{$('frameTab').classList.add('active');$('shirtTab').classList.remove('active');$('framePreview').classList.remove('hidden');$('shirtPreview').classList.add('hidden')};
+$('reset').onclick=()=>{ $('player').value='TU NOMBRE';$('number').value='10';$('signature').value='Tu firma';$('topTitle').value='MI LEYENDA';$('mainColor').value='#202020';$('trimColor').value='#d5b477';$('textColor').value='#ffffff';update();};
+$('copy').onclick=async()=>{const summary='KREO · Diseño personalizado\nNombre: '+$('player').value+'\nDorsal: '+$('number').value+'\nFirma: '+$('signature').value+'\nTítulo superior del cuadro: '+$('topTitle').value+'\nColor principal: '+$('mainColor').value+'\nDetalles: '+$('trimColor').value+'\nTexto: '+$('textColor').value;try{await navigator.clipboard.writeText(summary);$('copy').textContent='Resumen copiado';}catch(e){window.prompt('Copia tu resumen:',summary)}};
+update();
+</script>
+</body></html>
