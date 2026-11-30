@@ -44,7 +44,7 @@ main{max-width:1240px;margin:auto;padding:30px 20px 60px}.eyebrow{color:var(--go
 <button class="btn" id="removeReference" type="button">Quitar fotografía</button></div></div>
 <p class="hint" id="referenceStatus">También puedes continuar sin foto y elegir un patrón de la galería.</p></div>
 <div class="section" id="patternSection"><h2>2. Elige un patrón de camiseta</h2><p class="hint">Si no subes una foto, selecciona el diseño visual que prefieras.</p><div class="pattern-gallery" id="patternGallery"></div></div>
-<div class="section"><h2>3. Personaliza los colores</h2>
+<div class="section" id="colorSection"><h2>3. Personaliza los colores</h2>
 <label class="field"><span>Zona principal</span><select id="mainColor"></select></label>
 <label class="field"><span>Franjas / segundo color</span><select id="secondColor"></select></label>
 <label class="field"><span>Detalles y ribetes</span><select id="detailColor"></select></label>
@@ -132,8 +132,8 @@ updateSignature();updatePalette();renderPatternGallery();
 }
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
-$('referenceUpload').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('Selecciona un archivo de imagen.');e.target.value='';return}if(file.size>12*1024*1024){alert('La imagen debe ocupar menos de 12 MB.');e.target.value='';return}const reader=new FileReader();reader.onload=()=>{referenceImageDataURL=reader.result;referenceImageName=file.name;$('referenceImage').src=referenceImageDataURL;$('referenceFileName').textContent=file.name;$('referencePreview').style.display='flex';$('patternSection').style.display='none';$('referenceStatus').textContent='Fotografía cargada. No necesitas seleccionar un patrón: KREO revisará la referencia.'};reader.readAsDataURL(file)});
-$('removeReference').onclick=()=>{referenceImageDataURL='';referenceImageName='';$('referenceUpload').value='';$('referenceImage').removeAttribute('src');$('referencePreview').style.display='none';$('patternSection').style.display='block';$('referenceStatus').textContent='Fotografía eliminada. Puedes elegir un patrón de la galería.'};
+$('referenceUpload').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('Selecciona un archivo de imagen.');e.target.value='';return}if(file.size>12*1024*1024){alert('La imagen debe ocupar menos de 12 MB.');e.target.value='';return}const reader=new FileReader();reader.onload=()=>{referenceImageDataURL=reader.result;referenceImageName=file.name;$('referenceImage').src=referenceImageDataURL;$('referenceFileName').textContent=file.name;$('referencePreview').style.display='flex';$('patternSection').style.display='none';$('colorSection').style.display='none';$('referenceStatus').textContent='Fotografía cargada. No necesitas seleccionar un patrón: KREO revisará la referencia.'};reader.readAsDataURL(file)});
+$('removeReference').onclick=()=>{referenceImageDataURL='';referenceImageName='';$('referenceUpload').value='';$('referenceImage').removeAttribute('src');$('referencePreview').style.display='none';$('patternSection').style.display='block';$('colorSection').style.display='block';$('referenceStatus').textContent='Fotografía eliminada. Puedes elegir un patrón de la galería.'};
 ['player','number','topTitle','fullName'].forEach(id=>$(id).addEventListener('input',update));
 const pad=$('signaturePad'),ctx=pad.getContext('2d');ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#171717';
 function point(e){const r=pad.getBoundingClientRect();return{x:(e.clientX-r.left)*pad.width/r.width,y:(e.clientY-r.top)*pad.height/r.height}}
