@@ -6,6 +6,9 @@ import re
 path = Path("index.html")
 html = path.read_text(encoding="utf-8")
 
+# Quitar la mención a iluminación del producto de marco.
+html = html.replace("Marco de camiseta con luz LED", "Marco de camiseta")
+
 data_match = re.search(
     r'(<script id="data" type="application/json">)(.*?)(</script>)',
     html,
