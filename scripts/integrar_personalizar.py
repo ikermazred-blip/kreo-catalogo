@@ -55,21 +55,24 @@ html = html[:data_match.start(2)] + new_json + html[data_match.end(2):]
 
 old_categories = "const categories=['Clubes','Selecciones nacionales','Leyendas del fútbol','Estrellas actuales','Ediciones especiales','Por revisar'];"
 new_categories = "const categories=['Personalización','Clubes','Selecciones nacionales','Leyendas del fútbol','Estrellas actuales','Ediciones especiales','Por revisar'];"
-if old_categories not in html:
-    raise SystemExit("No se encontró la lista de categorías.")
-html = html.replace(old_categories, new_categories, 1)
+if old_categories in html:
+    html = html.replace(old_categories, new_categories, 1)
+elif new_categories not in html:
+    raise SystemExit("No se encontró la lista de categorías ni su versión actualizada.")
 
 old_card = "function card(p){let c=el('article','');c.className='card';let ph=el('div','Fotografía pendiente');ph.className='photo';if(p.foto){let im=document.createElement('img');im.src=p.foto;im.alt=p.nombre;im.loading='lazy';ph.replaceChildren(im)}let info=el('div','');info.className='info';info.append(el('small',p.equipo||p.categoria),el('h3',p.nombre),el('small',p.licencia==='Verificada'&&p.derechos==='Verificados'?'Autorización registrada':'Pendiente de autorización'));c.append(ph,info);return c}"
 new_card = "function card(p){let c=el('article','');c.className='card';let ph=el('div','Fotografía pendiente');ph.className='photo';if(p.foto){let im=document.createElement('img');im.src=p.foto;im.alt=p.nombre;im.loading='lazy';ph.replaceChildren(im)}let info=el('div','');info.className='info';if(p.id==='personalizar'){info.append(el('small','DISEÑO A MEDIDA'),el('h3',p.nombre),el('p','Diseña tu cuadro vitrina: elige el estilo, los colores y añade nombre, dorsal y firma.'));let a=el('a','Crear mi diseño');a.href=p.url;a.className='personalizar-link';info.append(a)}else{info.append(el('small',p.equipo||p.categoria),el('h3',p.nombre),el('small',p.licencia==='Verificada'&&p.derechos==='Verificados'?'Autorización registrada':'Pendiente de autorización'))}c.append(ph,info);return c}"
-if old_card not in html:
-    raise SystemExit("No se encontró la función que dibuja las tarjetas.")
-html = html.replace(old_card, new_card, 1)
+if old_card in html:
+    html = html.replace(old_card, new_card, 1)
+elif new_card not in html:
+    raise SystemExit("No se encontró la función que dibuja las tarjetas ni su versión actualizada.")
 
 css_anchor = ".card{background:#141414;border-color:#353535}.photo{background:#0b0b0b}"
 css_replacement = css_anchor + ".personalizar-link{display:inline-block;margin-top:12px;padding:10px 14px;background:#e4e4e4;color:#101010!important;border-radius:8px;text-decoration:none;font-weight:700}.personalizar-link:hover{background:#d8b36b}"
-if css_anchor not in html:
-    raise SystemExit("No se encontró el bloque CSS de las tarjetas.")
-html = html.replace(css_anchor, css_replacement, 1)
+if css_anchor in html:
+    html = html.replace(css_anchor, css_replacement, 1)
+elif css_replacement not in html:
+    raise SystemExit("No se encontró el bloque CSS de las tarjetas ni su versión actualizada.")
 
 path.write_text(html, encoding="utf-8")
 print("Producto Personalizar integrado. Modelos:", len(products))
