@@ -24,8 +24,8 @@ products = [p for p in products if p.get("id") != "personalizar"]
 for product in products:
     name = product.get("nombre")
     if isinstance(name, str):
-        cleaned = re.sub(r"\\s*con\\s+luz(?:\\s+LED)?\\b", "", name, flags=re.IGNORECASE)
-        product["nombre"] = re.sub(r"\\s{2,}", " ", cleaned).strip(" -–—")
+        cleaned = re.sub(r"\s*con\s+luz(?:\s+LED)?\b", "", name, flags=re.IGNORECASE)
+        product["nombre"] = re.sub(r"\s{2,}", " ", cleaned).strip(" -–—")
 
 svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
 <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#29251f"/><stop offset="1" stop-color="#090909"/></linearGradient></defs>
