@@ -58,3 +58,20 @@ if 'id="kreo-image-lightbox-script"' not in html:
 
 path.write_text(html, encoding="utf-8")
 print(f"Nombres actualizados: {changed}; ampliación de imágenes instalada.")
+
+
+# Informe temporal para identificar productos cuyo nombre se modificó al quitar "con luz".
+report = []
+for product in products:
+    name = product.get("nombre", "")
+    if product.get("categoria") == "Ediciones especiales" or not name:
+        report.append({
+            "id": product.get("id"),
+            "nombre": name,
+            "categoria": product.get("categoria"),
+            "equipo": product.get("equipo"),
+            "etiquetas": product.get("etiquetas"),
+            "url": product.get("url"),
+            "foto_inicio": (product.get("foto") or "")[:180]
+        })
+Path("revision_productos.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
