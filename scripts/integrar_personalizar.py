@@ -20,6 +20,13 @@ if not data_match:
 products = json.loads(data_match.group(2))
 products = [p for p in products if p.get("id") != "personalizar"]
 
+# Eliminar "con luz" de todos los nombres de productos, sin tocar imágenes ni descripciones.
+for product in products:
+    name = product.get("nombre")
+    if isinstance(name, str):
+        cleaned = re.sub(r"\\s*con\\s+luz(?:\\s+LED)?\\b", "", name, flags=re.IGNORECASE)
+        product["nombre"] = re.sub(r"\\s{2,}", " ", cleaned).strip(" -–—")
+
 svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
 <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#29251f"/><stop offset="1" stop-color="#090909"/></linearGradient></defs>
 <rect width="800" height="600" fill="url(#bg)"/>
@@ -60,14 +67,14 @@ if old_categories in html:
 elif new_categories not in html:
     raise SystemExit("No se encontró la lista de categorías ni su versión actualizada.")
 
-old_card = "function card(p){let c=el('article','');c.className='card';let ph=el('div','Fotografía pendiente');ph.className='photo';if(p.foto){let im=document.createElement('img');im.src=p.foto;im.alt=p.nombre;im.loading='lazy';ph.replaceChildren(im)}let info=el('div','');info.className='info';info.append(el('small',p.equipo||p.categoria),el('h3',p.nombre),el('small',p.licencia==='Verificada'&&p.derechos==='Verificados'?'Autorización registrada':'Pendiente de autorización'));c.append(ph,info);return c}"
+old_card = "function card(p){let c=el('article','');c.className='card';let ph=el('div','Fotografía pendiente');ph.className='photo';if(p.foto){let im=document.createElement('img');im.src=p.foto;im.alt=p.nombre;im.loading='lazy';im.style.cursor='zoom-in';im.title='Pulsa para ampliar la imagen';im.addEventListener('click',()=>{let overlay=document.createElement('div');overlay.className='image-lightbox';let large=document.createElement('img');large.src=im.src;large.alt=im.alt;overlay.append(large);overlay.addEventListener('click',()=>overlay.remove());document.body.append(overlay)});ph.replaceChildren(im)}let info=el('div','');info.className='info';info.append(el('small',p.equipo||p.categoria),el('h3',p.nombre),el('small',p.licencia==='Verificada'&&p.derechos==='Verificados'?'Autorización registrada':'Pendiente de autorización'));c.append(ph,info);return c}"
 new_card = "function card(p){let c=el('article','');c.className='card';let ph=el('div','Fotografía pendiente');ph.className='photo';if(p.foto){let im=document.createElement('img');im.src=p.foto;im.alt=p.nombre;im.loading='lazy';ph.replaceChildren(im)}let info=el('div','');info.className='info';if(p.id==='personalizar'){info.append(el('small','DISEÑO A MEDIDA'),el('h3',p.nombre),el('p','Diseña tu cuadro vitrina: elige el estilo, los colores y añade nombre, dorsal y firma.'));let a=el('a','Crear mi diseño');a.href=p.url;a.className='personalizar-link';info.append(a)}else{info.append(el('small',p.equipo||p.categoria),el('h3',p.nombre),el('small',p.licencia==='Verificada'&&p.derechos==='Verificados'?'Autorización registrada':'Pendiente de autorización'))}c.append(ph,info);return c}"
 if old_card in html:
     html = html.replace(old_card, new_card, 1)
 elif new_card not in html:
     raise SystemExit("No se encontró la función que dibuja las tarjetas ni su versión actualizada.")
 
-css_anchor = ".card{background:#141414;border-color:#353535}.photo{background:#0b0b0b}"
+css_anchor = ".image-lightbox{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}.image-lightbox img{max-width:94vw;max-height:92vh;object-fit:contain;border-radius:10px;box-shadow:0 12px 50px rgba(0,0,0,.65)}.card{background:#141414;border-color:#353535}.photo{background:#0b0b0b}"
 css_replacement = css_anchor + ".personalizar-link{display:inline-block;margin-top:12px;padding:10px 14px;background:#e4e4e4;color:#101010!important;border-radius:8px;text-decoration:none;font-weight:700}.personalizar-link:hover{background:#d8b36b}"
 if css_anchor in html:
     html = html.replace(css_anchor, css_replacement, 1)
