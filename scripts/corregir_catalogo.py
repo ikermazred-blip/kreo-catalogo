@@ -63,15 +63,13 @@ print(f"Nombres actualizados: {changed}; ampliación de imágenes instalada.")
 # Informe temporal para identificar productos cuyo nombre se modificó al quitar "con luz".
 report = []
 for product in products:
-    name = product.get("nombre", "")
-    if product.get("categoria") == "Ediciones especiales" or not name:
-        report.append({
-            "id": product.get("id"),
-            "nombre": name,
-            "categoria": product.get("categoria"),
-            "equipo": product.get("equipo"),
-            "etiquetas": product.get("etiquetas"),
-            "url": product.get("url"),
-            "foto_inicio": (product.get("foto") or "")[:180]
-        })
+    report.append({
+        "id": product.get("id"),
+        "nombre": product.get("nombre"),
+        "categoria": product.get("categoria"),
+        "equipo": product.get("equipo"),
+        "etiquetas": product.get("etiquetas"),
+        "url": product.get("url"),
+        "foto_inicio": (product.get("foto") or "")[:100]
+    })
 Path("revision_productos.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
