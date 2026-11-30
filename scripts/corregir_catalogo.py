@@ -10,6 +10,12 @@ if not match:
     raise SystemExit("No se encontró el bloque JSON de productos.")
 
 products = json.loads(match.group(2))
+# El producto de edición especial muestra la camiseta de Portugal de Cristiano Ronaldo.
+for product in products:
+    if str(product.get("id")) == "3575977":
+        product["nombre"] = "Cristiano Ronaldo - Portugal - Marco de camiseta"
+        product["equipo"] = "Portugal"
+        product["categoria"] = "Selecciones nacionales"
 changed = 0
 for product in products:
     name = product.get("nombre")
@@ -59,17 +65,3 @@ if 'id="kreo-image-lightbox-script"' not in html:
 path.write_text(html, encoding="utf-8")
 print(f"Nombres actualizados: {changed}; ampliación de imágenes instalada.")
 
-
-# Informe temporal para identificar productos cuyo nombre se modificó al quitar "con luz".
-report = []
-for product in products:
-    report.append({
-        "id": product.get("id"),
-        "nombre": product.get("nombre"),
-        "categoria": product.get("categoria"),
-        "equipo": product.get("equipo"),
-        "etiquetas": product.get("etiquetas"),
-        "url": product.get("url"),
-        "foto_inicio": (product.get("foto") or "")[:100]
-    })
-Path("revision_productos.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
