@@ -74,12 +74,9 @@ if old_card in html:
 elif new_card not in html:
     raise SystemExit("No se encontró la función que dibuja las tarjetas ni su versión actualizada.")
 
-css_anchor = ".image-lightbox{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}.image-lightbox img{max-width:94vw;max-height:92vh;object-fit:contain;border-radius:10px;box-shadow:0 12px 50px rgba(0,0,0,.65)}.card{background:#141414;border-color:#353535}.photo{background:#0b0b0b}"
-css_replacement = css_anchor + ".personalizar-link{display:inline-block;margin-top:12px;padding:10px 14px;background:#e4e4e4;color:#101010!important;border-radius:8px;text-decoration:none;font-weight:700}.personalizar-link:hover{background:#d8b36b}"
-if css_anchor in html:
-    html = html.replace(css_anchor, css_replacement, 1)
-elif css_replacement not in html:
-    raise SystemExit("No se encontró el bloque CSS de las tarjetas ni su versión actualizada.")
+lightbox_css = ".image-lightbox{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}.image-lightbox img{max-width:94vw;max-height:92vh;object-fit:contain;border-radius:10px;box-shadow:0 12px 50px rgba(0,0,0,.65)}"
+if ".image-lightbox{" not in html:
+    html = html.replace("</head>", "<style>" + lightbox_css + "</style></head>", 1)
 
 path.write_text(html, encoding="utf-8")
 print("Producto Personalizar integrado. Modelos:", len(products))
