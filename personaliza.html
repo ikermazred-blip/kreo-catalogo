@@ -11,7 +11,7 @@ header{border-bottom:1px solid var(--line);padding:16px max(18px,calc((100% - 12
 main{max-width:1240px;margin:auto;padding:30px 20px 60px}.eyebrow{color:var(--gold);font-size:11px;font-weight:bold;letter-spacing:.2em}h1{font-size:clamp(30px,5vw,48px);line-height:1.06;margin:8px 0}h2{font-size:17px;margin:0 0 13px}.intro{color:#bbb;max-width:760px}
 .tabs{display:flex;gap:8px;margin:25px 0 18px}.tabs button,.btn{border:1px solid #655333;background:#191919;color:#eee;padding:11px 16px;border-radius:4px;font-weight:bold;cursor:pointer}.tabs button.active,.btn.primary{background:var(--gold);color:#151515;border-color:var(--gold)}
 .layout{display:grid;grid-template-columns:minmax(290px,410px) minmax(0,1fr);gap:20px;align-items:start}.panel,.preview{background:var(--panel);border:1px solid var(--line);padding:20px}.section{padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid #303030}.field{display:block;margin:0 0 13px}.field span{display:block;color:#d2d2d2;font-size:13px;margin-bottom:6px}.field input,.field select{width:100%;background:#090909;color:#fff;border:1px solid #4a4a4a;border-radius:3px;padding:10px;font:inherit}
-.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.team{border:1px solid #454545;background:#101010;color:#eee;padding:9px;text-align:left;cursor:pointer;border-radius:3px}.team.active{border:2px solid var(--gold);padding:8px;color:var(--gold)}.team small{display:block;color:#999;font-size:11px}.mini{display:flex;height:13px;margin-bottom:7px;border-radius:2px;overflow:hidden}.mini i{flex:1}
+.pattern-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.pattern-card{border:1px solid #454545;background:#101010;color:#eee;padding:7px;border-radius:4px;cursor:pointer;text-align:center}.pattern-card.active{border:2px solid var(--gold);padding:6px}.pattern-card svg{width:100%;height:88px;display:block;background:#222;border-radius:3px}.pattern-card span{display:block;font-size:11px;margin-top:5px}.pattern-card.active span{color:var(--gold)}@media(max-width:460px){.pattern-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .palette{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}.color-option{border:1px solid #555;background:#111;padding:4px 2px;color:#ddd;font-size:10px;cursor:pointer;border-radius:3px}.color-option.active{outline:2px solid var(--gold);outline-offset:1px}.chip{height:23px;display:block;margin-bottom:4px;border:1px solid #7775;border-radius:2px}
 .signature-box{background:#080808;border:1px solid #555;padding:8px}.signature-box canvas{width:100%;height:105px;display:block;touch-action:none;cursor:crosshair}.signature-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:7px}.hint{font-size:12px;color:#999;margin:7px 0 12px}
 .status{background:#211e17;border:1px solid #665333;color:#e4d4ae;padding:10px 12px;font-size:12px;border-radius:3px;margin-top:10px}
@@ -30,21 +30,11 @@ main{max-width:1240px;margin:auto;padding:30px 20px 60px}.eyebrow{color:var(--go
 <main>
 <div class="eyebrow">DISEÑO PERSONALIZADO · IMPRESIÓN 3D</div>
 <h1>Diseña tu camiseta o cuadro</h1>
-<p class="intro">Elige un patrón inspirado en tu equipo, cambia los colores y añade nombre, dorsal y firma. La vista previa representa una pieza decorativa fabricada en PLA, con colores sólidos y detalles adaptados a impresión 3D.</p>
+<p class="intro">Elige un patrón visual de la colección, cambia los colores y añade nombre, dorsal y firma. La vista previa representa una pieza decorativa fabricada en PLA, con colores sólidos y detalles adaptados a impresión 3D.</p>
 <div class="tabs"><button id="shirtTab" type="button">CAMISETA</button><button id="frameTab" class="active" type="button">CUADRO VITRINA</button></div>
 <div class="layout">
 <section class="panel">
-<div class="section"><h2>1. Elige un equipo o patrón</h2>
-<div class="teams" id="teams">
-<button class="team active" data-team="eng"><span class="mini"><i style="background:#f5f5f0"></i><i style="background:#d62828"></i><i style="background:#17243c"></i></span>Inglaterra<small>Blanco · rojo · azul marino</small></button>
-<button class="team" data-team="esp"><span class="mini"><i style="background:#c91f32"></i><i style="background:#f4c52b"></i><i style="background:#c91f32"></i></span>España<small>Rojo · amarillo</small></button>
-<button class="team" data-team="rma"><span class="mini"><i style="background:#f5f5f0"></i><i style="background:#172c59"></i><i style="background:#c7a04b"></i></span>Real Madrid<small>Blanco · azul · dorado</small></button>
-<button class="team" data-team="bar"><span class="mini"><i style="background:#14284c"></i><i style="background:#8e1837"></i><i style="background:#14284c"></i></span>Barcelona<small>Azul · granate</small></button>
-<button class="team" data-team="atm"><span class="mini"><i style="background:#d51f32"></i><i style="background:#f5f5f0"></i><i style="background:#d51f32"></i></span>Atlético de Madrid<small>Rojo · blanco</small></button>
-<button class="team" data-team="arg"><span class="mini"><i style="background:#79bce5"></i><i style="background:#f5f5f0"></i><i style="background:#79bce5"></i></span>Argentina<small>Celeste · blanco</small></button>
-<button class="team" data-team="bra"><span class="mini"><i style="background:#f2d52c"></i><i style="background:#168447"></i><i style="background:#2452a0"></i></span>Brasil<small>Amarillo · verde · azul</small></button>
-<button class="team" data-team="custom"><span class="mini"><i style="background:#26384c"></i><i style="background:#e8e4da"></i><i style="background:#d6b878"></i></span>Diseño libre<small>Elige tu combinación</small></button>
-</div><p class="hint">Son patrones decorativos inspirados en las combinaciones de color de los equipos; no incluyen escudos oficiales ni patrocinadores.</p></div>
+<div class="section"><h2>1. Elige un patrón de camiseta</h2><p class="hint">Patrones visuales extraídos de los estilos que aparecen en la colección. Elige por su aspecto, sin nombres de equipos.</p><div class="pattern-gallery" id="patternGallery"></div></div>
 <div class="section"><h2>2. Personaliza los colores</h2>
 <label class="field"><span>Zona principal</span><select id="mainColor"></select></label>
 <label class="field"><span>Franjas / segundo color</span><select id="secondColor"></select></label>
@@ -90,36 +80,46 @@ const colors=[
 {name:'Naranja',hex:'#F07824'},{name:'Rosa',hex:'#E88EAD'},{name:'Morado',hex:'#7545A5'},{name:'Gris',hex:'#858585'},
 {name:'Marrón',hex:'#79513B'},{name:'Beige',hex:'#D7C19A'},{name:'Dorado',hex:'#C9A23F'},{name:'Granate',hex:'#8E1837'}
 ];
-const presets={
-eng:{main:'#F5F5F0',second:'#D62828',detail:'#172B4D',text:'#D62828',pattern:'plain'},
-esp:{main:'#C91F32',second:'#F2D52C',detail:'#F2D52C',text:'#F2D52C',pattern:'horizontal'},
-rma:{main:'#F5F5F0',second:'#172B4D',detail:'#C9A23F',text:'#172B4D',pattern:'plain'},
-bar:{main:'#172B4D',second:'#8E1837',detail:'#C9A23F',text:'#F5F5F0',pattern:'vertical'},
-atm:{main:'#D62828',second:'#F5F5F0',detail:'#172B4D',text:'#172B4D',pattern:'vertical'},
-arg:{main:'#79BCE5',second:'#F5F5F0',detail:'#C9A23F',text:'#172B4D',pattern:'vertical'},
-bra:{main:'#F2D52C',second:'#168447',detail:'#2452A0',text:'#172B4D',pattern:'plain'},
-custom:{main:'#26384C',second:'#E8E4DA',detail:'#C9A23F',text:'#F5F5F0',pattern:'diagonal'}
-};
-let selectedTeam='eng',activeTab='frame',pattern='plain',drawing=false,hasSignature=false;
+const patterns=[
+{id:'solid',label:'Liso clásico',kind:'solid'},
+{id:'thin',label:'Rayas finas',kind:'thin'},
+{id:'wide',label:'Franjas anchas',kind:'wide'},
+{id:'horizontal',label:'Rayas horizontales',kind:'horizontal'},
+{id:'hoops',label:'Bandas horizontales',kind:'hoops'},
+{id:'diagonal',label:'Franjas diagonales',kind:'diagonal'},
+{id:'sash',label:'Banda diagonal',kind:'sash'},
+{id:'half',label:'Dos mitades',kind:'half'},
+{id:'split',label:'Mitad vertical',kind:'split'},
+{id:'checker',label:'Cuadros',kind:'checker'},
+{id:'pinstripe',label:'Líneas finas',kind:'pinstripe'},
+{id:'shoulders',label:'Hombros contrastados',kind:'shoulders'},
+{id:'sleeves',label:'Mangas de contraste',kind:'sleeves'},
+{id:'side',label:'Paneles laterales',kind:'side'},
+{id:'center',label:'Franja central',kind:'center'},
+{id:'geo',label:'Geométrico',kind:'geo'},
+{id:'triple',label:'Tres franjas',kind:'triple'}
+];
+let selectedPattern='solid',drawing=false,hasSignature=false;
 const selects=['mainColor','secondColor','detailColor','textColor'];
 function fillSelects(){selects.forEach(id=>{$(id).innerHTML=colors.map(c=>'<option value="'+c.hex+'">'+c.name+'</option>').join('')})}
-function setSelect(id,val){$(id).value=val}
-function chooseTeam(key){selectedTeam=key;const p=presets[key];setSelect('mainColor',p.main);setSelect('secondColor',p.second);setSelect('detailColor',p.detail);setSelect('textColor',p.text);pattern=p.pattern;document.querySelectorAll('.team').forEach(b=>b.classList.toggle('active',b.dataset.team===key));update()}
+function addRect(g,x,y,w,h,col){const n=document.createElementNS('http://www.w3.org/2000/svg','rect');[['x',x],['y',y],['width',w],['height',h],['fill',col]].forEach(a=>n.setAttribute(a[0],a[1]));g.appendChild(n)}
+function patternArt(g,k,col){if(k==='thin'||k==='wide'||k==='pinstripe'){let step=k==='wide'?105:k==='pinstripe'?23:48,w=k==='wide'?50:k==='pinstripe'?5:17;for(let x=12;x<420;x+=step)addRect(g,x,10,w,420,col)}else if(k==='horizontal'||k==='hoops'){let step=k==='hoops'?92:66,h=k==='hoops'?43:22;for(let y=30;y<430;y+=step)addRect(g,15,y,390,h,col)}else if(k==='half')addRect(g,210,10,210,420,col);else if(k==='split')addRect(g,20,10,190,420,col);else if(k==='center')addRect(g,180,10,60,420,col);else if(k==='triple'){[90,200,310].forEach(y=>addRect(g,20,y,380,23,col))}else if(k==='side'){addRect(g,120,150,24,260,col);addRect(g,276,150,24,260,col)}else if(k==='shoulders'||k==='sleeves'){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',k==='shoulders'?'M30 100L130 35L165 65L90 155L45 160Z M390 100L290 35L255 65L330 155L375 160Z':'M30 115L80 80L130 145L85 185Z M390 115L340 80L290 145L335 185Z');p.setAttribute('fill',col);g.appendChild(p)}else if(k==='sash'||k==='diagonal'||k==='geo'||k==='checker'){if(k==='sash'){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d','M55 70L95 45L365 365L325 395Z');p.setAttribute('fill',col);g.appendChild(p)}else if(k==='diagonal'){for(let x=-260;x<500;x+=82){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d','M'+x+' 10h22l270 420h-22Z');p.setAttribute('fill',col);g.appendChild(p)}}else if(k==='checker'){for(let y=20;y<420;y+=62)for(let x=20+(Math.round(y/62)%2)*31;x<400;x+=62)addRect(g,x,y,31,31,col)}else{for(let y=30;y<400;y+=82){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d','M20 '+y+'l70 38-70 38 M400 '+y+'l-70 38 70 38');p.setAttribute('fill','none');p.setAttribute('stroke',col);p.setAttribute('stroke-width','18');g.appendChild(p)}}}}
+function thumb(p){let s='<svg viewBox="0 0 120 110"><defs><clipPath id="c'+p.id+'"><path d="M35 14L48 7Q60 17 72 7L85 14L111 33L100 50L88 42L88 101L32 101L32 42L20 50L9 33Z"/></clipPath></defs><g clip-path="url(#c'+p.id+')"><rect width="120" height="110" fill="'+$('mainColor').value+'"/>';let k=p.kind,col=$('secondColor').value;if(k==='thin'||k==='wide'||k==='pinstripe'){let step=k==='wide'?30:k==='pinstripe'?8:17,w=k==='wide'?15:k==='pinstripe'?2:6;for(let x=10;x<120;x+=step)s+='<rect x="'+x+'" y="7" width="'+w+'" height="100" fill="'+col+'"/>'}if(k==='horizontal'||k==='hoops'){for(let y=20;y<110;y+=k==='hoops'?28:18)s+='<rect x="9" y="'+y+'" width="102" height="'+(k==='hoops'?13:6)+'" fill="'+col+'"/>'}if(k==='half')s+='<rect x="60" y="7" width="60" height="100" fill="'+col+'"/>';if(k==='split')s+='<rect x="9" y="7" width="51" height="100" fill="'+col+'"/>';if(k==='center')s+='<rect x="54" y="7" width="12" height="100" fill="'+col+'"/>';if(k==='sash')s+='<path d="M20 25L29 17L103 90L94 98Z" fill="'+col+'"/>';if(k==='diagonal')for(let x=-40;x<120;x+=24)s+='<path d="M'+x+' 7h7l55 100h-7Z" fill="'+col+'"/>';if(k==='checker')for(let y=18;y<110;y+=18)for(let x=12+(Math.round(y/18)%2)*9;x<120;x+=18)s+='<rect x="'+x+'" y="'+y+'" width="9" height="9" fill="'+col+'"/>';if(k==='triple')s+='<path d="M9 34h102v6H9zM9 58h102v6H9zM9 82h102v6H9z" fill="'+col+'"/>';if(k==='side')s+='<path d="M32 40h10v62H32zM78 40h10v62H78z" fill="'+col+'"/>';if(k==='shoulders')s+='<path d="M9 31L36 10l11 8-23 31zM111 31L84 10l-11 8 23 31z" fill="'+col+'"/>';if(k==='sleeves')s+='<path d="M9 34l15-11 23 24-10 9zM111 34L96 23 73 47l10 9z" fill="'+col+'"/>';if(k==='geo')s+='<path d="M10 28l20 14-20 14zM110 28L90 42l20 14zM10 68l20 14-20 14zM110 68L90 82l20 14z" fill="'+col+'"/>';s+='</g><path d="M35 14L48 7Q60 17 72 7L85 14L111 33L100 50L88 42L88 101L32 101L32 42L20 50L9 33Z" fill="none" stroke="#111" stroke-width="3"/></svg>';return s}
+function renderPatternGallery(){$('patternGallery').innerHTML=patterns.map(p=>'<button type="button" class="pattern-card '+(p.id===selectedPattern?'active':'')+'" data-pattern="'+p.id+'">'+thumb(p)+'<span>'+p.label+'</span></button>').join('');document.querySelectorAll('.pattern-card').forEach(b=>b.addEventListener('click',()=>{selectedPattern=b.dataset.pattern;renderPatternGallery();update()}))}
+function choosePattern(id){selectedPattern=id;renderPatternGallery();update()}
 function updatePalette(){const current=selects.map(id=>$(id).value);$('palette').innerHTML=colors.map(c=>'<button type="button" class="color-option '+(current.includes(c.hex)?'active':'')+'" data-color="'+c.hex+'" title="'+c.name+'"><span class="chip" style="background:'+c.hex+'"></span>'+c.name+'</button>').join('');document.querySelectorAll('.color-option').forEach(b=>b.onclick=()=>{const target=window.paletteTarget||'mainColor';$(target).value=b.dataset.color;update()})}
 let paletteTarget='mainColor';
 selects.forEach(id=>$(id).addEventListener('focus',()=>{paletteTarget=id}));selects.forEach(id=>$(id).addEventListener('change',()=>{paletteTarget=id;update()}));
 function update(){const main=$('mainColor').value,second=$('secondColor').value,detail=$('detailColor').value,txt=$('textColor').value;
 const name=$('player').value.trim().toUpperCase()||'TU NOMBRE',num=$('number').value||'0',title=$('topTitle').value.trim().toUpperCase()||'MI DISEÑO',full=$('fullName').value.trim().toUpperCase()||name;
 $('shirtBody').setAttribute('fill',main);$('shirtBody').setAttribute('stroke',detail);
-const layer=$('patternLayer');layer.innerHTML='';
-if(['vertical','horizontal','diagonal'].includes(pattern)){const r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('x','20');r.setAttribute('y','15');r.setAttribute('width','380');r.setAttribute('height','420');r.setAttribute('fill','url(#'+pattern+')');layer.appendChild(r);const pat=$(pattern);pat.querySelector('rect').setAttribute('fill',main);pat.querySelectorAll('rect')[1].setAttribute('fill',second)}
-else if(pattern==='half'){const r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('x','210');r.setAttribute('y','15');r.setAttribute('width','210');r.setAttribute('height','420');r.setAttribute('fill',second);layer.appendChild(r)}
+const layer=$('patternLayer');patternArt(layer,selectedPattern,second);
 $('collar').setAttribute('stroke',detail);$('cuffLeft').setAttribute('stroke',second);$('cuffRight').setAttribute('stroke',second);
 $('shirtName').textContent=name;$('shirtName').setAttribute('fill',txt);$('shirtName').setAttribute('stroke',detail);
 $('shirtNumber').textContent=num;$('shirtNumber').setAttribute('fill',txt);$('shirtNumber').setAttribute('stroke',detail);
 $('previewTitle').textContent=title;$('previewFullName').innerHTML=escapeHtml(full).replace(/\s+/g,'<br>');$('looseName').textContent=name+' · '+num;
 const looseSvg=$('shirtSvg').cloneNode(true);looseSvg.removeAttribute('id');$('shirtOnly').querySelector('svg').replaceWith(looseSvg);
-updateSignature();updatePalette();
+updateSignature();updatePalette();renderPatternGallery();
 }
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.querySelectorAll('.team').forEach(b=>b.addEventListener('click',()=>chooseTeam(b.dataset.team)));
@@ -138,5 +138,5 @@ $('download').onclick=async()=>{update();const sig=hasSignature?pad.toDataURL('i
 const art=frame?'<rect x="35" y="35" width="930" height="1130" fill="#111"/><rect x="58" y="58" width="884" height="1084" fill="#f1eee6"/><rect x="76" y="76" width="848" height="1048" fill="none" stroke="#d5d0c5" stroke-width="8"/><text x="500" y="155" text-anchor="middle" font-family="Arial" font-size="48" font-weight="900" fill="#171717">'+title+'</text><text x="500" y="190" text-anchor="middle" font-family="Arial" font-size="16" letter-spacing="4" fill="#777">EDICIÓN PERSONALIZADA</text><g transform="translate(260 205) scale(.9)">'+shirt.replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</g><text x="120" y="1030" font-family="Arial" font-size="30" font-weight="900" fill="#171717">'+full+'</text>'+sigSvg+'<text x="500" y="1110" text-anchor="middle" font-family="Arial" font-size="16" fill="#8b7955">DISEÑADO PARA TI · KREO</text>':'<rect width="1000" height="1200" fill="#f1eee6"/><g transform="translate(250 80) scale(1.2)">'+shirt.replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</g><text x="500" y="1080" text-anchor="middle" font-family="Arial" font-size="34" font-weight="900" fill="#171717">'+escapeHtml($('player').value.toUpperCase())+' · '+escapeHtml($('number').value)+'</text>';
 const svgDoc='<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1200" viewBox="0 0 1000 1200">'+art+'</svg>';const blob=new Blob([svgDoc],{type:'image/svg+xml;charset=utf-8'});const url=URL.createObjectURL(blob);try{const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url});const canvas=document.createElement('canvas');canvas.width=1000;canvas.height=1200;const c=canvas.getContext('2d');c.drawImage(img,0,0);const a=document.createElement('a');a.download='KREO-diseno-personalizado.png';a.href=canvas.toDataURL('image/png');a.click()}catch(e){alert('No se ha podido generar el PNG. Prueba de nuevo.')}finally{URL.revokeObjectURL(url)}};
 $('reset').onclick=()=>{$('player').value='KANE';$('number').value='9';$('topTitle').value='ENGLAND';$('fullName').value='HARRY KANE';$('clearSignature').click();chooseTeam('eng');$('frameTab').click()};
-fillSelects();chooseTeam('eng');$('frameTab').click();update();
+fillSelects();choosePattern('solid');$('frameTab').click();update();
 </script></body></html>
