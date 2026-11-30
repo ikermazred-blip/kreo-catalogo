@@ -37,14 +37,14 @@ main{max-width:1240px;margin:auto;padding:30px 20px 60px}.eyebrow{color:var(--go
 <div class="section" id="referenceSection"><h2>1. ¿Tienes una foto de la equipación?</h2>
 <p class="hint">Súbela como referencia. Si lo haces, no tendrás que elegir un patrón: KREO buscará el modelo disponible que más se parezca.</p>
 <label class="btn" for="referenceUpload">SUBIR FOTOGRAFÍA</label>
-<input id="referenceUpload" type="file" accept="image/*" style="display:none">
+<input id="referenceUpload" type="file" accept="image/png,image/jpeg,image/webp" style="display:none">
 <div id="referencePreview" class="reference-preview" style="display:none">
 <img id="referenceImage" alt="Fotografía de referencia">
 <div><strong id="referenceFileName">Imagen cargada</strong><p class="hint">Esta foto se incluirá en la imagen de referencia que descargues.</p>
 <button class="btn" id="removeReference" type="button">Quitar fotografía</button></div></div>
 <p class="hint" id="referenceStatus">También puedes continuar sin foto y elegir un patrón de la galería.</p></div>
 <div class="section" id="patternSection"><h2>2. Elige un patrón de camiseta</h2><p class="hint">Si no subes una foto, selecciona el diseño visual que prefieras.</p><div class="pattern-gallery" id="patternGallery"></div></div>
-<div class="section"><h2>2. Personaliza los colores</h2>
+<div class="section"><h2>3. Personaliza los colores</h2>
 <label class="field"><span>Zona principal</span><select id="mainColor"></select></label>
 <label class="field"><span>Franjas / segundo color</span><select id="secondColor"></select></label>
 <label class="field"><span>Detalles y ribetes</span><select id="detailColor"></select></label>
@@ -52,12 +52,12 @@ main{max-width:1240px;margin:auto;padding:30px 20px 60px}.eyebrow{color:var(--go
 <div class="status" id="availability">Colores seleccionados: disponibilidad de filamento por confirmar antes de aceptar el pedido.</div>
 <p class="hint">Paleta de tonos habituales de PLA. La pantalla es una aproximación: el tono real puede variar según fabricante, bobina e iluminación. No se ofrecen degradados ni efectos metalizados simulados.</p>
 <div class="palette" id="palette"></div></div>
-<div class="section"><h2>3. Añade los datos</h2>
+<div class="section"><h2>4. Añade los datos</h2>
 <label class="field"><span>Nombre en la camiseta</span><input id="player" maxlength="18" value="" placeholder="Ej. KANE"></label>
 <label class="field"><span>Dorsal</span><input id="number" type="number" min="0" max="99" value="10"></label>
 <label class="field"><span>Título superior del cuadro</span><input id="topTitle" maxlength="36" value="MI EQUIPO" placeholder="Ej. MI EQUIPO"></label>
 <label class="field"><span>Nombre inferior del cuadro</span><input id="fullName" maxlength="28" value="" placeholder="Ej. NOMBRE APELLIDO"></label></div>
-<div class="section"><h2>4. Dibuja tu firma</h2><div class="signature-box"><canvas id="signaturePad" width="700" height="190" aria-label="Área para dibujar la firma"></canvas><div class="signature-actions"><span class="hint">Ratón, dedo o lápiz táctil.</span><button class="btn" id="clearSignature" type="button">Borrar firma</button></div></div></div>
+<div class="section"><h2>5. Dibuja tu firma</h2><div class="signature-box"><canvas id="signaturePad" width="700" height="190" aria-label="Área para dibujar la firma"></canvas><div class="signature-actions"><span class="hint">Ratón, dedo o lápiz táctil.</span><button class="btn" id="clearSignature" type="button">Borrar firma</button></div></div></div>
 <p class="hint">La imagen descargada sirve como referencia del pedido. Antes de fabricar, KREO confirmará los colores de filamento y los detalles imprimibles.</p>
 <div class="actions"><button class="btn primary" id="download" type="button">DESCARGAR DISEÑO PNG</button><button class="btn" id="reset" type="button">Restablecer</button></div>
 </section>
