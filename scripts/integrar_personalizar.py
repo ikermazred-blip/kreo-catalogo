@@ -73,3 +73,5 @@ html = html.replace(css_anchor, css_replacement, 1)
 
 path.write_text(html, encoding="utf-8")
 print("Producto Personalizar integrado. Modelos:", len(products))
+
+# Actualización del catálogo: el marco se anuncia sin iluminación incluida.
