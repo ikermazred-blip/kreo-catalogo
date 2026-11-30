@@ -5,52 +5,72 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KREO | Personaliza tu diseño</title>
 <style>
-:root{--gold:#d5b477;--bg:#090909;--panel:#151515;--line:#393939}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f3f3;font:16px system-ui,sans-serif}header,main,footer{max-width:1180px;margin:auto;padding:22px}header{border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:.3em;color:var(--gold);font-size:24px}a{color:var(--gold)}h1,h2{color:var(--gold)}h1{font-size:clamp(32px,5vw,54px);margin:16px 0 8px}.intro{color:#bbb}.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}.tabs button,.action{border:1px solid #625237;background:#171717;color:#eee;padding:12px 18px;border-radius:10px;cursor:pointer;font:inherit}.tabs button.active,.action.primary{background:var(--gold);color:#111;font-weight:700}.layout{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:22px}.panel,.preview{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.field{display:block;margin:0 0 15px}.field span{display:block;color:#ccc;font-size:14px;margin-bottom:6px}.field input,.field select{width:100%;padding:12px;background:#090909;border:1px solid #555;color:#fff;border-radius:9px;font:inherit}.colors{display:flex;gap:12px}.colors input{width:55px;height:42px;padding:3px}.preview{display:flex;align-items:center;justify-content:center;min-height:440px;overflow:hidden}.shirt{width:min(100%,390px);height:auto;filter:drop-shadow(0 15px 18px #0008)}.frame{width:min(100%,470px);background:#222;border:12px solid #b69a65;padding:20px 18px 24px;box-shadow:0 15px 35px #0009;text-align:center}.frame-title{font-weight:800;letter-spacing:.08em;color:var(--gold);font-size:clamp(18px,3vw,28px);margin-bottom:12px;overflow-wrap:anywhere}.frame-shirt{width:100%;max-height:300px}.frame-meta{border-top:1px solid #77633e;margin-top:10px;padding-top:12px;font-size:15px;letter-spacing:.08em}.signature{font-family:cursive;font-style:italic;color:var(--gold);font-size:23px;margin-top:7px}.hint{color:#aaa;font-size:13px}.hidden{display:none!important}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}footer{color:#888;border-top:1px solid var(--line);margin-top:35px}@media(max-width:760px){.layout{grid-template-columns:1fr}.preview{min-height:350px}header,main,footer{padding:16px}}
+:root{--bg:#0b0b0b;--panel:#151515;--line:#353535;--gold:#d6b878;--muted:#aaa;--white:#f5f2eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Arial,Helvetica,sans-serif}
+header{border-bottom:1px solid var(--line);padding:18px max(20px,calc((100% - 1180px)/2));display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:25px;font-weight:900;letter-spacing:.28em;color:var(--gold);text-decoration:none}header a:last-child{color:#ddd;text-decoration:none}
+main{max-width:1180px;margin:auto;padding:30px 20px 55px}.eyebrow{color:var(--gold);letter-spacing:.18em;font-size:11px;font-weight:bold}h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:8px 0 10px}h2{font-size:18px;margin:0 0 16px}.intro{color:#b9b9b9;max-width:700px}
+.tabs{display:flex;gap:8px;margin:26px 0 18px}.tabs button,.btn{border:1px solid #5b4a2c;background:#171717;color:#eee;padding:11px 17px;border-radius:4px;font-weight:bold;cursor:pointer}.tabs button.active,.btn.primary{background:var(--gold);color:#151515;border-color:var(--gold)}
+.layout{display:grid;grid-template-columns:minmax(280px,390px) minmax(0,1fr);gap:20px;align-items:start}.panel,.preview{background:var(--panel);border:1px solid var(--line);padding:20px}.field{display:block;margin:0 0 14px}.field span{display:block;color:#d2d2d2;font-size:13px;margin-bottom:6px}.field input,.field select{width:100%;background:#090909;color:white;border:1px solid #4a4a4a;border-radius:3px;padding:11px;font:inherit}.colors{display:flex;gap:10px}.colors input{height:42px;padding:2px}
+.patterns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 18px}.pattern{background:#101010;border:1px solid #444;color:#ddd;padding:7px 5px;cursor:pointer;text-align:center;font-size:11px}.pattern.active{border:2px solid var(--gold);padding:6px 4px;color:var(--gold)}.swatch{height:48px;margin-bottom:5px;display:block;background-color:#26384c}.swatch.stripe{background:repeating-linear-gradient(90deg,#26384c 0 12px,#eee 12px 17px)}.swatch.diagonal{background:repeating-linear-gradient(135deg,#26384c 0 13px,#eee 13px 19px)}.swatch.hoop{background:repeating-linear-gradient(0deg,#26384c 0 10px,#eee 10px 17px)}.swatch.split{background:linear-gradient(90deg,#26384c 0 50%,#eee 50%)}.swatch.chevron{background:repeating-linear-gradient(135deg,#26384c 0 10px,#d6b878 10px 13px,#eee 13px 18px)}.swatch.solid{background:#26384c}
+.signature-box{background:#080808;border:1px solid #555;padding:8px}.signature-box canvas{width:100%;height:115px;display:block;touch-action:none;cursor:crosshair}.signature-actions{display:flex;justify-content:space-between;align-items:center;margin-top:7px}.hint{font-size:12px;color:#999;margin:7px 0 14px}.preview{min-height:540px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#252525 0,#141414 65%,#101010 100%)}.product-shot{width:min(100%,520px);padding:25px 18px;text-align:center;background:linear-gradient(145deg,#f4f0e7,#d9d1c1);color:#171717;box-shadow:0 15px 45px #0008}.shot-kicker{font-size:10px;letter-spacing:.28em;font-weight:bold;color:#77643e}.shot-title{font-size:22px;font-weight:900;letter-spacing:.08em;margin:7px 0 4px}.shot-sub{font-size:11px;letter-spacing:.15em;color:#655d50}.shirt-svg{width:min(100%,390px);height:auto;display:block;margin:8px auto 0;filter:drop-shadow(0 12px 10px #0003)}.shot-name{font-size:16px;font-weight:bold;letter-spacing:.14em;margin-top:3px}.shot-number{font-size:12px;letter-spacing:.18em;color:#655d50}.shot-signature{height:45px;max-width:200px;margin:5px auto 0;object-fit:contain}.shot-footer{border-top:1px solid #b8ad9b;padding-top:9px;margin-top:12px;font-size:9px;letter-spacing:.22em;color:#77643e}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.btn{border-radius:3px}.btn:disabled{opacity:.45;cursor:not-allowed}footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:#888;font-size:12px}
+.hidden{display:none!important}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.preview{min-height:390px}.panel{padding:16px}main{padding:22px 14px 40px}header{padding:15px}.patterns{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <header><a class="brand" href="./">KREO</a><a href="./">Volver al catálogo</a></header>
 <main>
-<p class="intro">DISEÑO PERSONALIZADO · IMPRESIÓN 3D</p>
-<h1>Personaliza tu diseño</h1>
-<p class="intro">Crea una camiseta personalizada o prepara el diseño de tu cuadro. Los cambios se muestran en directo en la vista previa.</p>
-<div class="tabs" role="tablist">
-<button class="active" id="shirtTab" type="button">Diseñar camiseta</button>
-<button id="frameTab" type="button">Diseñar cuadro</button>
-</div>
+<div class="eyebrow">DISEÑO PERSONALIZADO · KREO</div>
+<h1>Crea una pieza única</h1>
+<p class="intro">Elige un patrón, añade los datos del jugador y dibuja la firma. Descarga una imagen del diseño y envíanosla para preparar tu pedido.</p>
+<div class="tabs"><button id="shirtTab" class="active" type="button">CAMISETA</button><button id="frameTab" type="button">CUADRO</button></div>
 <div class="layout">
 <section class="panel">
-<h2>Tu diseño</h2>
-<label class="field"><span>Nombre del jugador (dorsal)</span><input id="player" maxlength="18" placeholder="Ej. IKER" value="TU NOMBRE"></label>
+<h2>1. Elige un patrón de diseño</h2>
+<div class="patterns" id="patterns">
+<button class="pattern active" data-pattern="solid" type="button"><span class="swatch solid"></span>Liso clásico</button>
+<button class="pattern" data-pattern="stripe" type="button"><span class="swatch stripe"></span>Rayas verticales</button>
+<button class="pattern" data-pattern="diagonal" type="button"><span class="swatch diagonal"></span>Diagonal</button>
+<button class="pattern" data-pattern="hoop" type="button"><span class="swatch hoop"></span>Franjas horizontales</button>
+<button class="pattern" data-pattern="split" type="button"><span class="swatch split"></span>Dos mitades</button>
+<button class="pattern" data-pattern="chevron" type="button"><span class="swatch chevron"></span>Geométrico</button>
+</div>
+<h2>2. Personaliza los detalles</h2>
+<label class="field"><span>Nombre del jugador</span><input id="player" maxlength="18" placeholder="Ej. IKER" value="TU NOMBRE"></label>
 <label class="field"><span>Dorsal</span><input id="number" type="number" min="0" max="99" value="10"></label>
-<label class="field"><span>Firma personalizada</span><input id="signature" maxlength="28" placeholder="Escribe tu firma" value="Tu firma"></label>
-<label class="field"><span>Nombre o título de arriba del cuadro</span><input id="topTitle" maxlength="36" placeholder="Ej. LEYENDA" value="MI LEYENDA"></label>
-<label class="field"><span>Color principal</span><div class="colors"><input id="mainColor" type="color" value="#202020"><input id="trimColor" type="color" value="#d5b477"></div></label>
-<label class="field"><span>Color del dorsal y nombre</span><input id="textColor" type="color" value="#ffffff"></label>
-<p class="hint">Esta vista previa sirve para definir el diseño. La fabricación final y los detalles disponibles se confirmarán antes de realizar el pedido.</p>
-<div class="actions"><button class="action primary" id="copy" type="button">Copiar resumen del diseño</button><button class="action" id="reset" type="button">Restablecer</button></div>
+<label class="field"><span>Título superior del cuadro</span><input id="topTitle" maxlength="36" placeholder="Ej. LEYENDA" value="MI LEYENDA"></label>
+<label class="field"><span>Color principal</span><div class="colors"><input id="mainColor" type="color" value="#26384c"><input id="secondColor" type="color" value="#e8e4da"><input id="detailColor" type="color" value="#d6b878"></div></label>
+<label class="field"><span>Color del nombre y dorsal</span><input id="textColor" type="color" value="#ffffff"></label>
+<h2>3. Dibuja tu firma</h2>
+<div class="signature-box"><canvas id="signaturePad" width="700" height="220" aria-label="Área para dibujar la firma"></canvas><div class="signature-actions"><span class="hint">Firma con ratón, dedo o lápiz táctil.</span><button class="btn" id="clearSignature" type="button">Borrar firma</button></div></div>
+<p class="hint">Los patrones son propuestas visuales para personalizar. La fabricación se confirma contigo antes de producir.</p>
+<div class="actions"><button class="btn primary" id="download" type="button">DESCARGAR IMAGEN DEL DISEÑO</button><button class="btn" id="reset" type="button">Restablecer</button></div>
 </section>
-<section class="preview" aria-live="polite">
-<div id="shirtPreview">
-<svg class="shirt" viewBox="0 0 420 430" role="img" aria-label="Vista previa de camiseta personalizada">
-<path id="shirtBody" d="M130 45 L178 24 Q210 52 242 24 L290 45 L390 115 L340 180 L300 150 L300 400 L120 400 L120 150 L80 180 L30 115 Z" fill="#202020" stroke="#d5b477" stroke-width="8" stroke-linejoin="round"/>
-<path d="M178 24 Q210 82 242 24" fill="none" stroke="#d5b477" stroke-width="9"/>
-<path d="M120 150 L80 180 M300 150 L340 180" fill="none" stroke="#d5b477" stroke-width="7"/>
+<section class="preview">
+<div class="product-shot" id="productShot">
+<div class="shot-kicker">KREO · PERSONALIZADO</div>
+<div class="shot-title" id="previewTitle">MI LEYENDA</div>
+<div class="shot-sub">EDICIÓN PERSONALIZADA</div>
+<svg class="shirt-svg" id="shirtSvg" viewBox="0 0 420 430" role="img" aria-label="Vista previa de camiseta">
+<defs>
+<clipPath id="shirtClip"><path d="M130 45 L178 24 Q210 52 242 24 L290 45 L390 115 L340 180 L300 150 L300 400 L120 400 L120 150 L80 180 L30 115 Z"/></clipPath>
+<pattern id="patternStripe" width="42" height="42" patternUnits="userSpaceOnUse"><rect width="42" height="42" fill="#26384c"/><rect width="13" height="42" fill="#e8e4da"/></pattern>
+<pattern id="patternDiagonal" width="38" height="38" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="38" height="38" fill="#26384c"/><rect width="12" height="38" fill="#e8e4da"/></pattern>
+<pattern id="patternHoop" width="42" height="42" patternUnits="userSpaceOnUse"><rect width="42" height="42" fill="#26384c"/><rect width="42" height="13" fill="#e8e4da"/></pattern>
+<pattern id="patternChevron" width="44" height="44" patternUnits="userSpaceOnUse"><rect width="44" height="44" fill="#26384c"/><path d="M0 0L22 22 44 0M0 22L22 44 44 22" fill="none" stroke="#d6b878" stroke-width="7"/></pattern>
+</defs>
+<path id="shirtBody" d="M130 45 L178 24 Q210 52 242 24 L290 45 L390 115 L340 180 L300 150 L300 400 L120 400 L120 150 L80 180 L30 115 Z" fill="#26384c" stroke="#d6b878" stroke-width="8" stroke-linejoin="round"/>
+<g clip-path="url(#shirtClip)" id="patternLayer"></g>
+<path d="M178 24 Q210 82 242 24" fill="none" stroke="#d6b878" stroke-width="9"/>
+<path d="M120 150L80 180M300 150L340 180" fill="none" stroke="#d6b878" stroke-width="7"/>
 <text id="shirtName" x="210" y="170" text-anchor="middle" font-size="24" font-weight="bold" fill="#fff">TU NOMBRE</text>
 <text id="shirtNumber" x="210" y="300" text-anchor="middle" font-size="116" font-weight="900" fill="#fff">10</text>
 </svg>
-<div class="signature" id="shirtSignature">Tu firma</div>
-</div>
-<div id="framePreview" class="frame hidden">
-<div class="frame-title" id="previewTitle">MI LEYENDA</div>
-<svg class="frame-shirt" viewBox="0 0 420 430" role="img" aria-label="Camiseta dentro del cuadro personalizado">
-<path id="frameShirtBody" d="M130 45 L178 24 Q210 52 242 24 L290 45 L390 115 L340 180 L300 150 L300 400 L120 400 L120 150 L80 180 L30 115 Z" fill="#202020" stroke="#d5b477" stroke-width="8" stroke-linejoin="round"/>
-<path d="M178 24 Q210 82 242 24" fill="none" stroke="#d5b477" stroke-width="9"/>
-<text id="frameName" x="210" y="170" text-anchor="middle" font-size="24" font-weight="bold" fill="#fff">TU NOMBRE</text>
-<text id="frameNumber" x="210" y="300" text-anchor="middle" font-size="116" font-weight="900" fill="#fff">10</text>
-</svg>
-<div class="frame-meta"><span id="framePlayer">TU NOMBRE</span> · <span id="frameNum">10</span></div>
-<div class="signature" id="frameSignature">Tu firma</div>
+<div class="shot-name" id="shotName">TU NOMBRE</div><div class="shot-number" id="shotNumber">DORSAL 10</div>
+<img id="signaturePreview" class="shot-signature" alt="Firma dibujada" />
+<div class="shot-footer">DISEÑADO PARA TI · KREO</div>
 </div>
 </section>
 </div>
@@ -58,20 +78,33 @@
 <footer>KREO · Ideas que toman forma</footer>
 <script>
 const $=id=>document.getElementById(id);
-const fields=['player','number','signature','topTitle','mainColor','trimColor','textColor'];
-function update(){
- const name=$('player').value.trim().toUpperCase()||'TU NOMBRE',num=$('number').value||'0',sig=$('signature').value.trim(),main=$('mainColor').value,trim=$('trimColor').value,txt=$('textColor').value;
- $('shirtBody').setAttribute('fill',main);$('shirtBody').setAttribute('stroke',trim);$('frameShirtBody').setAttribute('fill',main);$('frameShirtBody').setAttribute('stroke',trim);
- document.querySelectorAll('#shirtPreview svg path:not(#shirtBody),#framePreview svg path:not(#frameShirtBody)').forEach(p=>p.setAttribute('stroke',trim));
- for(const id of ['shirtName','frameName']){ $(id).textContent=name;$(id).setAttribute('fill',txt); }
- for(const id of ['shirtNumber','frameNumber']){ $(id).textContent=num;$(id).setAttribute('fill',txt); }
- $('shirtSignature').textContent=sig;$('frameSignature').textContent=sig;$('previewTitle').textContent=$('topTitle').value.trim()||'MI DISEÑO';$('framePlayer').textContent=name;$('frameNum').textContent=num;
+let selectedPattern='solid', activeTab='shirt';
+const pad=$('signaturePad'),ctx=pad.getContext('2d');let drawing=false,hasSignature=false,lastPoint=null;
+ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#111';
+function point(e){const r=pad.getBoundingClientRect();return{x:(e.clientX-r.left)*pad.width/r.width,y:(e.clientY-r.top)*pad.height/r.height}}
+pad.addEventListener('pointerdown',e=>{drawing=true;lastPoint=point(e);pad.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(lastPoint.x,lastPoint.y)});
+pad.addEventListener('pointermove',e=>{if(!drawing)return;const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke();lastPoint=p;hasSignature=true;updateSignature()});
+function stopDraw(){drawing=false;lastPoint=null}pad.addEventListener('pointerup',stopDraw);pad.addEventListener('pointercancel',stopDraw);
+function updateSignature(){if(hasSignature)$('signaturePreview').src=pad.toDataURL('image/png');else $('signaturePreview').removeAttribute('src')}
+$('clearSignature').onclick=()=>{ctx.clearRect(0,0,pad.width,pad.height);hasSignature=false;updateSignature()};
+function applyPattern(){const layer=$('patternLayer');layer.innerHTML='';const main=$('mainColor').value,second=$('secondColor').value,detail=$('detailColor').value;
+$('shirtBody').setAttribute('fill',main);$('shirtBody').setAttribute('stroke',detail);
+if(selectedPattern==='stripe'||selectedPattern==='diagonal'||selectedPattern==='hoop'||selectedPattern==='chevron'){
+const rect=document.createElementNS('http://www.w3.org/2000/svg','rect');rect.setAttribute('x','20');rect.setAttribute('y','15');rect.setAttribute('width','380');rect.setAttribute('height','400');rect.setAttribute('fill',selectedPattern==='stripe'?'url(#patternStripe)':selectedPattern==='diagonal'?'url(#patternDiagonal)':selectedPattern==='hoop'?'url(#patternHoop)':'url(#patternChevron)');layer.appendChild(rect);
+$('patternStripe').querySelector('rect').setAttribute('fill',main);$('patternStripe').querySelectorAll('rect')[1].setAttribute('fill',second);
+$('patternDiagonal').querySelector('rect').setAttribute('fill',main);$('patternDiagonal').querySelectorAll('rect')[1].setAttribute('fill',second);
+$('patternHoop').querySelector('rect').setAttribute('fill',main);$('patternHoop').querySelectorAll('rect')[1].setAttribute('fill',second);
+$('patternChevron').querySelector('rect').setAttribute('fill',main);$('patternChevron').querySelector('path').setAttribute('stroke',detail);
+}else if(selectedPattern==='split'){const r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('x','210');r.setAttribute('y','15');r.setAttribute('width','210');r.setAttribute('height','400');r.setAttribute('fill',second);layer.appendChild(r)}
+$('shirtName').setAttribute('fill',$('textColor').value);$('shirtNumber').setAttribute('fill',$('textColor').value);
 }
-fields.forEach(id=>$(id).addEventListener('input',update));
-$('shirtTab').onclick=()=>{$('shirtTab').classList.add('active');$('frameTab').classList.remove('active');$('shirtPreview').classList.remove('hidden');$('framePreview').classList.add('hidden')};
-$('frameTab').onclick=()=>{$('frameTab').classList.add('active');$('shirtTab').classList.remove('active');$('framePreview').classList.remove('hidden');$('shirtPreview').classList.add('hidden')};
-$('reset').onclick=()=>{ $('player').value='TU NOMBRE';$('number').value='10';$('signature').value='Tu firma';$('topTitle').value='MI LEYENDA';$('mainColor').value='#202020';$('trimColor').value='#d5b477';$('textColor').value='#ffffff';update();};
-$('copy').onclick=async()=>{const summary='KREO · Diseño personalizado\nNombre: '+$('player').value+'\nDorsal: '+$('number').value+'\nFirma: '+$('signature').value+'\nTítulo superior del cuadro: '+$('topTitle').value+'\nColor principal: '+$('mainColor').value+'\nDetalles: '+$('trimColor').value+'\nTexto: '+$('textColor').value;try{await navigator.clipboard.writeText(summary);$('copy').textContent='Resumen copiado';}catch(e){window.prompt('Copia tu resumen:',summary)}};
+function update(){const name=$('player').value.trim().toUpperCase()||'TU NOMBRE',num=$('number').value||'0';$('shirtName').textContent=name;$('shirtNumber').textContent=num;$('shotName').textContent=name;$('shotNumber').textContent='DORSAL '+num;$('previewTitle').textContent=$('topTitle').value.trim()||'MI DISEÑO';applyPattern()}
+document.querySelectorAll('.pattern').forEach(b=>b.onclick=()=>{document.querySelectorAll('.pattern').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectedPattern=b.dataset.pattern;update()});
+['player','number','topTitle','mainColor','secondColor','detailColor','textColor'].forEach(id=>$(id).addEventListener('input',update));
+$('shirtTab').onclick=()=>{activeTab='shirt';$('shirtTab').classList.add('active');$('frameTab').classList.remove('active');$('previewTitle').textContent='CAMISETA PERSONALIZADA'};
+$('frameTab').onclick=()=>{activeTab='frame';$('frameTab').classList.add('active');$('shirtTab').classList.remove('active');$('previewTitle').textContent=$('topTitle').value.trim()||'MI LEYENDA'};
+$('reset').onclick=()=>{$('player').value='TU NOMBRE';$('number').value='10';$('topTitle').value='MI LEYENDA';$('mainColor').value='#26384c';$('secondColor').value='#e8e4da';$('detailColor').value='#d6b878';$('textColor').value='#ffffff';selectedPattern='solid';document.querySelectorAll('.pattern').forEach(x=>x.classList.toggle('active',x.dataset.pattern==='solid'));$('clearSignature').click();update()};
+$('download').onclick=async()=>{update();const shot=$('productShot');const clone=shot.cloneNode(true);clone.style.width='900px';clone.style.padding='45px 35px';clone.style.position='fixed';clone.style.left='-10000px';clone.style.top='0';clone.querySelector('.shirt-svg').style.width='650px';clone.querySelector('.shot-title').style.fontSize='40px';clone.querySelector('.shot-name').style.fontSize='27px';clone.querySelector('.shot-number').style.fontSize='20px';clone.querySelector('.shot-footer').style.fontSize='15px';document.body.appendChild(clone);try{const svg=clone.querySelector('svg');const svgText=new XMLSerializer().serializeToString(svg);const blob=new Blob([svgText],{type:'image/svg+xml;charset=utf-8'});const url=URL.createObjectURL(blob);const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url});const canvas=document.createElement('canvas');canvas.width=1000;canvas.height=1200;const c=canvas.getContext('2d');c.fillStyle='#e8e2d5';c.fillRect(0,0,1000,1200);c.fillStyle='#f7f3ea';c.fillRect(45,45,910,1110);c.textAlign='center';c.fillStyle='#806b42';c.font='bold 22px Arial';c.fillText('KREO · PERSONALIZADO',500,105);c.fillStyle='#171717';c.font='bold 48px Arial';c.fillText($('previewTitle').textContent,500,170);c.fillStyle='#655d50';c.font='18px Arial';c.fillText('EDICIÓN PERSONALIZADA',500,210);c.drawImage(img,170,230,660,675);c.fillStyle='#171717';c.font='bold 30px Arial';c.fillText($('shotName').textContent,500,950);c.fillStyle='#655d50';c.font='20px Arial';c.fillText($('shotNumber').textContent,500,990);if(hasSignature){const sig=new Image();sig.src=pad.toDataURL('image/png');await new Promise(res=>sig.onload=res);c.drawImage(sig,375,1000,250,78)}c.strokeStyle='#b8ad9b';c.beginPath();c.moveTo(130,1095);c.lineTo(870,1095);c.stroke();c.fillStyle='#806b42';c.font='bold 16px Arial';c.fillText('DISEÑADO PARA TI · KREO',500,1130);URL.revokeObjectURL(url);const a=document.createElement('a');a.download='KREO-mi-diseno.png';a.href=canvas.toDataURL('image/png');a.click()}catch(e){alert('No se ha podido generar la imagen. Prueba con otro navegador.')}finally{clone.remove()}};
 update();
 </script>
 </body></html>
