@@ -52,9 +52,9 @@ document.addEventListener('keydown', function(event) {
 </script>
 """
 if 'id="kreo-image-lightbox-style"' not in html:
-    html += "\\n" + css
+    html += "\n" + css
 if 'id="kreo-image-lightbox-script"' not in html:
-    html += "\\n" + js
+    html += "\n" + js
 
 path.write_text(html, encoding="utf-8")
 print(f"Nombres actualizados: {changed}; ampliación de imágenes instalada.")
